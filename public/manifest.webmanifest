@@ -1,0 +1,19 @@
+{
+  "name": "CINEMAX — Stories Worth Staying For",
+  "short_name": "CINEMAX",
+  "description": "Discover extraordinary stories and unforgettable cinematic experiences with CINEMAX.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101210",
+  "theme_color": "#101210",
+  "icons": [
+    {
+      "src": "./cinemax-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

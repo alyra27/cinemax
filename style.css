@@ -243,6 +243,12 @@ a { color: inherit; text-decoration: none; }
   .catalog-topline { min-height: 225px; }
   .footer-columns { grid-template-columns: 1fr 1fr; gap: 35px 8%; }
 }
+@media (max-width: 760px) {
+  .menu-toggle { display: inline-flex; }
+  .nav-links { position: absolute; top: 78px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 6px 4.5% 15px; background: rgba(15,18,15,.97); border-bottom: 1px solid rgba(255,255,255,.14); }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { padding: 13px 2px; border-bottom: 1px solid rgba(255,255,255,.09); font-size: 9px; }
+}
 @media (max-width: 560px) {
   .site-header { padding: 0 20px; }
   .nav-bar { height: 70px; }
@@ -315,6 +321,30 @@ a { color: inherit; text-decoration: none; }
   .similar-movie { padding: 5px; }
   .trailer-panel { padding: 10px; margin: auto 0; }
   .trailer-heading { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .site-header { padding: 0 15px; }
+  .nav-actions { gap: 10px; }
+  .hero-inner { padding-right: 18px; padding-left: 18px; }
+  .hero-copy { right: 18px; width: calc(100% - 36px); }
+  .hero-feature { right: 18px; width: calc(100% - 36px); }
+  .hero-stats { left: 18px; gap: 22px; }
+  .stat-number { font-size: 47px; }
+  .hero-controls { right: 15px; gap: 7px; }
+  .slide-count { margin-right: 0; font-size: 12px; }
+  .hero-arrow { width: 29px; height: 29px; }
+  .catalog-section { padding-right: 15px; padding-left: 15px; }
+  .catalog-topline { grid-column: 1 / -1; flex-direction: column; gap: 16px; }
+  .catalog-view-all { margin-top: 0; }
+  .category-tabs { gap: 19px; }
+  .movie-title { font-size: 16px; }
+  .footer-columns { gap: 30px 14px; }
+  .site-footer { padding-right: 15px; padding-left: 15px; }
+  .details-content { grid-template-columns: 74px minmax(0, 1fr); gap: 13px; padding-right: 15px; padding-left: 15px; }
+  .details-hero { min-height: 205px; padding: 18px; }
+  .details-title { font-size: 38px; }
+  .overlay { padding: 10px; }
+  .search-panel { padding-right: 15px; padding-left: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
