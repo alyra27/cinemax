@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Facebook, Instagram, Menu,
-  Moon, Play, Search, Sun, X, Youtube,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Building2, Facebook, Film,
+  Instagram, MonitorPlay, Moon, Play, Search, Sun, Tv, X, Youtube,
 } from 'lucide-react';
 import { categories, heroSlides, movies } from './data/movies.js';
 
@@ -29,29 +29,32 @@ function SocialLinks({ footer = false }) {
 }
 
 function Header({ theme, onThemeToggle, onSearch }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
   return (
     <header className="site-header" id="top">
       <div className="nav-bar">
         <Logo />
-        <nav className={`nav-links${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-          <a href="#movies" onClick={closeMenu}>MOVIES</a>
-          <a href="#movies" onClick={closeMenu}>TV</a>
-          <a href="#movies" onClick={closeMenu}>AT HOME</a>
-          <a href="#corporate" onClick={closeMenu}>CORPORATE</a>
+        <nav className="nav-links" aria-label="Main navigation">
+          <a href="#movies">MOVIES</a>
+          <a href="#movies">TV</a>
+          <a href="#movies">AT HOME</a>
+          <a href="#corporate">CORPORATE</a>
         </nav>
         <div className="nav-actions">
           <button className="nav-action" onClick={onSearch} aria-label="Search movies"><Search /></button>
-          <button className="nav-action" onClick={onThemeToggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
-            {theme === 'dark' ? <Moon /> : <Sun />}<span>{theme === 'dark' ? 'NIGHT MODE' : 'DAY MODE'}</span>
+          <button className="nav-action" onClick={onThemeToggle} aria-label={`Switch to ${nextTheme} mode`}>
+            {theme === 'dark' ? <Sun /> : <Moon />}
+            <span>{nextTheme === 'dark' ? 'NIGHT MODE' : 'DAY MODE'}</span>
           </button>
           <SocialLinks />
-          <button className="nav-action menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-            {menuOpen ? <X /> : <Menu />}
-          </button>
         </div>
       </div>
+      <nav className="mobile-navigation" aria-label="Main navigation">
+        <a href="#movies"><Film /><span>MOVIES</span></a>
+        <a href="#movies"><Tv /><span>TV</span></a>
+        <a href="#movies"><MonitorPlay /><span>AT HOME</span></a>
+        <a href="#corporate"><Building2 /><span>CORPORATE</span></a>
+      </nav>
     </header>
   );
 }
@@ -304,7 +307,15 @@ function SearchOverlay({ onClose, onMovie }) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('cinemax-theme') || 'dark');
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('cinemax-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
+
+    const telegramTheme = window.Telegram?.WebApp?.colorScheme;
+    if (telegramTheme === 'dark' || telegramTheme === 'light') return telegramTheme;
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [trailerMovie, setTrailerMovie] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -312,7 +323,29 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('cinemax-theme', theme);
+
+    const pageColor = theme === 'dark' ? '#101210' : '#f5f5f0';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pageColor);
+
+    const webApp = window.Telegram?.WebApp;
+    if (webApp) {
+      webApp.setHeaderColor(pageColor);
+      webApp.setBackgroundColor(pageColor);
+    }
   }, [theme]);
+
+  useEffect(() => {
+    const webApp = window.Telegram?.WebApp;
+    if (!webApp) return undefined;
+
+    webApp.ready();
+    webApp.expand();
+    webApp.enableClosingConfirmation();
+
+    return () => {
+      webApp.disableClosingConfirmation();
+    };
+  }, []);
 
   useEffect(() => {
     const open = Boolean(selectedMovie || trailerMovie || searchOpen);
